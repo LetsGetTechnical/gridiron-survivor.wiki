@@ -2,7 +2,7 @@
 * As a user I want to register for an account
 * As a user I want to login
 * As a user I want to logout
-* As a user I want to view the week's NFL schedule by games and times
+* As a user I want to view the current week
 * As a user I want to select 1 of the teams available to me
 
 ## Phase 2:
