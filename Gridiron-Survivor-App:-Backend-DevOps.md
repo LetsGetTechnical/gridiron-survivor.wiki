@@ -167,7 +167,7 @@ implementation is exceedingly simple. There is no indeed for us to manually mana
 juggle tokens from route to route- Supabase handles it all, and supports unlimited API requests.
 
 ## Security Considerations:
-- Supabase’s security features are robust. Read all about them here.
+- Supabase’s security features are robust. <a href = "https://supabase.com/security">Read all about them here</a>.
 
 ## Cost Analysis:
 - The free version provides 500MB DB storage, 1GB file storage, 5GB bandwidth, and up
@@ -195,3 +195,47 @@ say Firebase. However, the community is rapidly growing.
 ## References:
 <a href = "https://supabase.com/docs">Supabase Docs</a>
 <a href = "https://supabase.com/security">Supabase Security</a>
+
+# Hosting: Vercel Author: Adam Morsa
+
+## Problem:
+We need a place to host our application.
+
+## Solution Requirements:
+- Must support Next.js application
+- Must support logging and alerts
+## Assumptions:
+- Our app will be built using Next.js
+## Solution:
+We’ve decided on going with Vercel for hosting for now. With Vercel being the creators of
+Next.js, it is the ideal platform to get our app up and running quickly for the MVP. While its
+analytics and logging features are not as robust as Azure, they should suit us well enough in the
+early stages. Read more about <a href = "https://vercel.com/docs/analytics">analytics</a> and <a href="https://vercel.com/docs/observability/runtime-logs">logging</a>.
+
+Regarding alerts, we can configure notifications through the Vercel dashboard, which enables
+us to view and manage alerts about deployments, domains, integrations, accounts, and usage.
+Alerts can be viewed on the dashboard, and sent via email or SMS if needed. <a href = "https://vercel.com/docs/dashboard-features/notifications">Read more here</a>.
+As the app and our needs grow, we may migrate to Azure for its advanced features, such as
+Application Insights and advanced monitoring.
+## Security Considerations:
+- Vercel boasts strong security best practices across the board. <a href="https://vercel.com/docs/security/overview">Read more here</a>.
+Cost Analysis:
+- The Free plan is more than enough to support our application in its early stages.
+- If, in the future, we run up against limits in the Free plan, the Pro plan is $20/mo- or, we
+just switch to Azure using Shashi’s Azure fund.
+## Operational Readiness:
+- Vercel is the native platform for Next.js apps. Minimal configuration is required.
+## Risks:
+- None that I can conceive
+Solutions Considered and Discarded:
+- Azure DevOps. While features such as advanced monitoring and Application Insights are
+very tempting, it’s overkill for this stage of the product. As the product takes shape, we
+may yet transfer the application to Azure.
+
+## Work Required:
+- (S) Connect repo to Vercel
+## References:
+<a href = "https://vercel.com/docs">Vercel Docs</a>
+<a href = "https://vercel.com/docs/analytics">Vercel Analytics</a>
+<a href = "https://vercel.com/docs/observability/runtime-logs">Vercel Logging</a>
+<a href = "https://vercel.com/docs/security/overview">Vercel Security</a>
