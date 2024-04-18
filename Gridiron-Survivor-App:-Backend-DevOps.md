@@ -239,3 +239,142 @@ may yet transfer the application to Azure.
 <a href = "https://vercel.com/docs/analytics">Vercel Analytics</a>
 <a href = "https://vercel.com/docs/observability/runtime-logs">Vercel Logging</a>
 <a href = "https://vercel.com/docs/security/overview">Vercel Security</a>
+
+# Text Messaging: Twilio Author: Adam Morsa
+## Problem:
+We need a way to deliver game results, reminders, weekly eliminations, and/or messages from
+the commissioner to players via SMS.
+## Solution Requirements:
+- Must be able to send custom messages from the app to phone numbers as SMS or
+MMS
+- Global number support would be nice
+## Assumptions:
+- N/A
+## Solution:
+Twilio is by far the most robust solution for app-to-SMS/MMS on the market. It is simple to set
+up and easy to use. No other options compare.
+
+![Screenshot 2024-04-18 145323](https://github.com/LetsGetTechnical/gridiron-survivor/assets/66279068/bb8341d0-9811-47ef-a385-3435f96aefa8)
+
+
+## Security Considerations:
+- As the industry leader in app-to-SMS services, Twilio boasts respectable security practices. <a href = "https://www.twilio.com/docs/usage/security">Read more here</a>.
+
+## Cost Analysis:
+- Each SMS sent costs a total of between $0.0109 and $0.0129/msg:
+$0.0079/msg+ Carrier Fee (between $0.0030 and $0.0050/msg depending on recipient
+carrier)
+- Sender phone numbers cost $1.15/mo for a Twilio-leased phone number, or $0.50/mo to
+bring our own number
+
+## Cross-Region Considerations:
+- In many parts of the world outside the US, WhatsApp is the defacto platform for text
+messaging. Twilio supports WhatsApp as well, should we ever aim to expand beyond the
+US.
+## Operational Readiness:
+- Setup is simple and quick.
+## Risks:
+- We’ll need to be sure our code is not sending an extraneous or excessive number of
+texts to protect the source number from reports of spam or from incurring
+larger-than-necessary costs
+- We may want to consider an opt-in for texts sent from the app on a per-user basis
+## Solutions Considered and Discarded:
+- No other options were considered- everybody and their mother says Twilio is the best.
+## Work Required:
+- (S) Lease a number from Twilio or set up our own and import it
+- (XL) Set up our API calls for all instances where SMS messages are required/desired to
+be sent. Pick deadline reminders, weekly game results, elimination notifications, and
+custom commissioner messages.
+
+## References
+<a href = "https://www.twilio.com/docs">Twilo Docs</a>
+<a href = "https://www.twilio.com/docs/usage/security">Twilo Security</a>
+
+# Email: Twilio SendGrid Author: Adam Morsa
+## Problem:
+We need a way to deliver game results, reminders, weekly eliminations, and/or messages from
+the commissioner to players via email.
+## Solution Requirements:
+- Need to be able to set up custom, automated emails
+## Assumptions:
+- N/A
+## Solution:
+Twilio SendGrid is the choice apparent for this functionality. Since we’re already using Twilio to
+handle our SMS needs, it makes sense to utilize Twilio’s robust e-mail services as well. Like
+their SMS API, the email API is simple and quick to set up. SendGrid has many nice features,
+including engagement data monitoring and analytics, email validation to keep invalid emails of
+our lists, and Deliverability Insights.
+## Security Considerations:
+- As an industry leader in app-to-email services, Twilio boasts respectable security
+practices. <a href = "https://www.twilio.com/docs/usage/security">Read more here</a>.
+## Cost Analysis:
+- Free plan allows 100 emails/month
+- $19.95/month for up to 50k emails/month
+## Operational Readiness:
+- Quick and simple to set up. Practically ready to go out of the box.
+## Risks:
+- Similar to the SMS risks, we need to ensure our app is not sending out excessive
+messages to protect ourselves from being tagged as a source of spam. Easy
+unsubscribe and opt-in to email alerts will help on this front.
+## Solutions Considered and Discarded:
+- Nodemailer, while fairly easy to set up, is not as robust a solution as Twilio SendGridmore for personal hobby projects than SaaS applications.
+## Work Required:
+- (S) Set up Twilio SendGrid API
+- (XL) Set up our API calls for all instances where email messages are required/desired to
+be sent. Pick deadline reminders, weekly game results, elimination notifications, and
+custom commissioner messages.
+
+## References
+<a href = "https://www.twilio.com/docs">Twilio Docs</a>
+<a href = "https://www.twilio.com/en-us/sendgrid/email-api">Twilio SendGrid email API Features</a>
+<a href = "https://www.twilio.com/docs/usage/security">Twilio Security</a>
+
+# Game Data Source: API-Sports’ American Football API Author: Adam Morsa
+## Problem:
+We need a reliable source for grabbing data about scheduled games, and daily game results.
+## Solution Requirements:
+- Must be inexpensive or free
+- Data source must be updated daily with game results
+## Assumptions:
+- We will not need to query the data often. A cursory estimation of total queries follows:
++ Daily queries to get game results: At most, several per day
++ Weekly queries to get the next week’s schedule
++ Seasonal query to get the initial game/team lineups
+## Solution:
+We will use API-Sports’ American Football API as our data source- specifically, the Games
+endpoint will be our bread and butter for our application. This endpoint can return all games on
+a given date, the teams in each game, and the scores, and is even live-updated every 15
+minutes.
+We should query the game information by date at most a few times per day from our backend,
+then store those results in our own DB. We can then serve this data to our users. This approach
+will keep our API calls down and provide a single source of truth for all the app’s users to refer
+to- as opposed to API calls being made from the user’s end for updates.
+## Security Considerations:
+- N/A
+## Cost Analysis:
+- Freemium plan: 100 hits/day free, $0.0001/hit thereafter
+- $15/mo: 7500 hits/day, hard limit
+## Operational Readiness:
+- API documentation is clear. Integration would not be difficult.
+## Risks:
+- There is always the chance of inaccurate data due to bugs or errors on the data source’s
+end. However, the developers seem to respond to issues quickly.
+## Solutions Considered and Discarded:
+- SportsDataIO - Prohibitively expensive ($5k/month)
+- <a href="https://rapidapi.com/tank01/api/tank01-nfl-live-in-game-real-time-statistics-nfl/">Tank01 Live NFL API</a> - A valid option. Consider as a backup.
+
+## Work Required:
+- (S) Create API-sports account. May require credit card to account for potential overage
+charges
+- (L) Build our API queries and code a system to convert the API data into tables to insert
+into our SQL database
+
+## References:
+<a href= "https://rapidapi.com/api-sports/api/api-american-football/details">API-Sports' American Football API Details/Pricing on RapidAPI</a>
+<a href ="https://api-sports.io/documentation/nfl/v1">API-Sports' American Football API Docs</a>
+
+# Application Insights:
+- Eddie looking into Azure, AWS CloudOps
+
+# Payments: Stripe:
+- Non-issue, it's gambling so we won't be doing it for now
