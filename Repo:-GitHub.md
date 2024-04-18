@@ -1,3 +1,4 @@
+Author: Adam Morsa
 ## Problem:
 We need a place where we can host our code and collaboratively contribute to it.
 Solution Requirements:
