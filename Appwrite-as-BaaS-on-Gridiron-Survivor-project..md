@@ -1,3 +1,4 @@
+By Jason Torres
 # What IS Appwrite
 
 Appwrite was launched roughly 5 years ago by Eldad Fux and is an
