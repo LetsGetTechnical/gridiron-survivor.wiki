@@ -1,6 +1,3 @@
-
-# Appwrite
-
 # By Jason Torres - github: [@jasonetorres](https://github.com/jasonetorres)
 
 ## What IS Appwrite
