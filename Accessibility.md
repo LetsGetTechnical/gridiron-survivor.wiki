@@ -1,6 +1,3 @@
-
-# Accessibility
-
 # By Corina Murg - github: [@CorinaMurg](https://github.com/CorinaMurg)
 
 - [What is Accessibility](#a-what-is-accessibility)
